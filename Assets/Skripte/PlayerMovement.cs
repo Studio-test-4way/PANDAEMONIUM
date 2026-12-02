@@ -18,8 +18,8 @@ public class PlayerMovement : MonoBehaviour
     public float crouchSpeed = 3f;
     public float crouchTransitionSpeed = 15f;
     public float maxStamina = 5f;
-    public float staminaDrain = 1f;
-    public float staminaRegen = 1.5f;
+    public float staminaDrain = 1.5f;
+    public float staminaRegen = 0.5f;
     private float currentStamina;
 
     public float normalFOV = 60f;
@@ -28,6 +28,15 @@ public class PlayerMovement : MonoBehaviour
 
     public Slider staminaBar;
 
+    [Header("Head Bob")]
+    public float walkBobSpeed = 8f;
+    public float walkBobAmount = 0.075f;
+
+    public float sprintBobSpeed = 12f;
+    public float sprintBobAmount = 0.15f;
+
+    private float bobTimer = 0f;
+    private Vector3 originalCameraPosition;
 
     private Vector3 moveDirection = Vector3.zero;
     private float rotationX = 0;
@@ -40,6 +49,11 @@ public class PlayerMovement : MonoBehaviour
 
     void Start()
     {
+        playerCamera = GetComponentInChildren<Camera>();
+        staminaBar = FindAnyObjectByType<Slider>();
+
+        originalCameraPosition = playerCamera.transform.localPosition;
+
         playerCamera.fieldOfView = normalFOV;
         currentStamina = maxStamina;
 
@@ -82,9 +96,6 @@ public class PlayerMovement : MonoBehaviour
         {
             isCurrentlyRunning = false; 
         }
-
-
-
 
         if (currentStamina <= 0f)
         {
@@ -189,5 +200,52 @@ public class PlayerMovement : MonoBehaviour
             transform.rotation *= Quaternion.Euler(0, Input.GetAxis("Mouse X") * lookSpeed, 0);
         }
 
+        HeadBob();
+    }
+
+    void HeadBob()
+    {
+        if (!characterController.isGrounded || !canMove)
+        {
+            playerCamera.transform.localPosition = Vector3.Lerp(
+                playerCamera.transform.localPosition,
+                originalCameraPosition,
+                10f * Time.deltaTime
+            );
+
+            return;
+        }
+
+        float horizontal = Input.GetAxis("Horizontal");
+        float vertical = Input.GetAxis("Vertical");
+
+        bool isMoving = Mathf.Abs(horizontal) > 0.1f ||
+                        Mathf.Abs(vertical) > 0.1f;
+
+        if (isMoving)
+        {
+            float bobSpeed = isCurrentlyRunning ? sprintBobSpeed : walkBobSpeed;
+            float bobAmount = isCurrentlyRunning ? sprintBobAmount : walkBobAmount;
+
+            bobTimer += Time.deltaTime * bobSpeed;
+
+            float bobY = Mathf.Sin(bobTimer) * bobAmount;
+
+            playerCamera.transform.localPosition = new Vector3(
+                originalCameraPosition.x,
+                originalCameraPosition.y + bobY,
+                originalCameraPosition.z
+            );
+        }
+        else
+        {
+            bobTimer = 0f;
+
+            playerCamera.transform.localPosition = Vector3.Lerp(
+                playerCamera.transform.localPosition,
+                originalCameraPosition,
+                10f * Time.deltaTime
+            );
+        }
     }
 }
