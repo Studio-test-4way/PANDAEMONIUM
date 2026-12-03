@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,6 +20,7 @@ public class PlayerMovement : MonoBehaviour
     public float crouchTransitionSpeed = 15f;
     public float maxStamina = 5f;
     public float staminaDrain = 1.5f;
+    public float jumpStaminaDrain = 0.5f;
     public float staminaRegen = 0.5f;
     private float currentStamina;
 
@@ -29,11 +31,16 @@ public class PlayerMovement : MonoBehaviour
     public Slider staminaBar;
 
     [Header("Head Bob")]
-    public float walkBobSpeed = 8f;
+    public float walkBobSpeed = 12f;
     public float walkBobAmount = 0.075f;
 
-    public float sprintBobSpeed = 12f;
-    public float sprintBobAmount = 0.15f;
+    public float sprintBobSpeed = 16f;
+    public float sprintBobAmount = 0.10f;
+
+    public float jumpBobSpeed = 10f;
+    public float jumpBobAmount = 0.3f;
+    public float impactDuration = 0.3f;
+    public float impactAmount = 0.25f;
 
     private float bobTimer = 0f;
     private Vector3 originalCameraPosition;
@@ -46,6 +53,11 @@ public class PlayerMovement : MonoBehaviour
     private bool isCurrentlyRunning = false;
     private bool canSprint = true;
     private float targetHeight;
+
+    private bool wasUsingStamina;
+    private bool wasGrounded;
+    private float impactTimer;
+    private bool isImpacting;
 
     void Start()
     {
@@ -103,13 +115,13 @@ public class PlayerMovement : MonoBehaviour
         }
 
   
-        if (!Input.GetKey(KeyCode.LeftShift) && currentStamina >= maxStamina)
+        if (!Input.GetKey(KeyCode.LeftShift) && currentStamina >= maxStamina / 3)
         {
             canSprint = true;
         }
 
 
-        if (Input.GetKey(KeyCode.LeftShift) && isGrounded && !isCrouching && currentStamina > 0 && canSprint)
+        if (Input.GetKey(KeyCode.LeftShift) && !isCrouching && currentStamina > 0 && canSprint)
         {
             isCurrentlyRunning = true;
         }
@@ -128,10 +140,8 @@ public class PlayerMovement : MonoBehaviour
             currentStamina += staminaRegen * Time.deltaTime;
         }
 
+        
         currentStamina = Mathf.Clamp(currentStamina, 0f, maxStamina);
-
-
-
 
         float targetFOV = isCurrentlyRunning ? sprintFOV : normalFOV;
 
@@ -175,23 +185,32 @@ public class PlayerMovement : MonoBehaviour
 
         
         moveDirection.y = movementDirectionY;
-
         
-        if (Input.GetButton("Jump") && canMove && isGrounded)
+        if (Input.GetButton("Jump") && canMove && isGrounded && currentStamina >= jumpStaminaDrain)
         {
+            currentStamina -= jumpStaminaDrain;
             moveDirection.y = jumpPower;
         }
-
         
         if (!isGrounded)
         {
             moveDirection.y -= gravity * Time.deltaTime;
         }
 
-        
+
+
         characterController.Move(moveDirection * Time.deltaTime);
 
-        
+        bool groundedAfterMove = characterController.isGrounded;
+
+        if (groundedAfterMove && !wasGrounded)
+        {
+            impactTimer = impactDuration;
+            isImpacting = true;
+        }
+
+        wasGrounded = groundedAfterMove;
+
         if (canMove)
         {
             rotationX += -Input.GetAxis("Mouse Y") * lookSpeed;
@@ -203,14 +222,33 @@ public class PlayerMovement : MonoBehaviour
         HeadBob();
     }
 
-    void HeadBob()
+    void HeadBob(bool isJump = false)
     {
+        if (isImpacting)
+        {
+            impactTimer -= Time.deltaTime;
+
+            float t = Mathf.Clamp01(impactTimer / impactDuration);
+
+            float offset = -impactAmount * Mathf.Sin(t * Mathf.PI);
+
+            playerCamera.transform.localPosition =
+                originalCameraPosition + Vector3.up * offset;
+
+            if (impactTimer <= 0f)
+            {
+                isImpacting = false;
+            }
+
+            return;
+        }
+
         if (!characterController.isGrounded || !canMove)
         {
             playerCamera.transform.localPosition = Vector3.Lerp(
                 playerCamera.transform.localPosition,
                 originalCameraPosition,
-                10f * Time.deltaTime
+                isJump ? 25f * Time.deltaTime : 10f * Time.deltaTime
             );
 
             return;
@@ -247,5 +285,6 @@ public class PlayerMovement : MonoBehaviour
                 10f * Time.deltaTime
             );
         }
+
     }
 }
