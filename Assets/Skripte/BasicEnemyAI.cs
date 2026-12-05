@@ -1,4 +1,6 @@
+
 using UnityEngine;
+using UnityEngine.AI;
 
 public class EnemyAI : MonoBehaviour
 {
@@ -13,19 +15,21 @@ public class EnemyAI : MonoBehaviour
     public float patrolSpeed = 2f;
     public float chaseSpeed = 4f;
     public float chaseDistance = 8f;
-    public float attackDistance = 1.5f;
+    public float attackDistance = 2f;
     public float attackCooldown = 1f;
+
+    [Header("Damage")]
+    public float damage = 20f;
+    private PlayerHealth playerHealth;
 
     [Header("State Materials")]
     public Material patrolMaterial;
     public Material chaseMaterial;
     public Material attackMaterial;
 
-    [Header("Damage")]
-    public float damage = 10f;
-    private PlayerHealth playerHealth;
-
     private Renderer rend;
+    private NavMeshAgent agent;
+
     private int patrolIndex = 0;
     private float attackTimer = 0f;
 
@@ -33,6 +37,8 @@ public class EnemyAI : MonoBehaviour
     {
         playerHealth = player.GetComponent<PlayerHealth>();
         rend = GetComponent<Renderer>();
+        agent = GetComponent<NavMeshAgent>();
+
         rend.material = patrolMaterial;
     }
 
@@ -45,7 +51,6 @@ public class EnemyAI : MonoBehaviour
                 break;
 
             case State.Chase:
-
                 Chase();
                 break;
 
@@ -61,29 +66,44 @@ public class EnemyAI : MonoBehaviour
     {
         rend.material = patrolMaterial;
 
-        Transform point = patrolPoints[patrolIndex];
-        MoveTowards(point.position, patrolSpeed);
+        agent.isStopped = false;
+        agent.speed = patrolSpeed;
 
-        if (Vector3.Distance(transform.position, point.position) < 0.3f)
+        Transform point = patrolPoints[patrolIndex];
+
+        agent.SetDestination(point.position);
+
+        if (!agent.pathPending && agent.remainingDistance < 0.3f)
+        {
             patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
+        }
 
         if (Vector3.Distance(transform.position, player.position) < chaseDistance)
+        {
             currentState = State.Chase;
+        }
     }
 
     void Chase()
     {
         rend.material = chaseMaterial;
 
-        MoveTowards(player.position, chaseSpeed);
+        agent.isStopped = false;
+        agent.speed = chaseSpeed;
+
+        agent.SetDestination(player.position);
 
         float dist = Vector3.Distance(transform.position, player.position);
 
         if (dist > chaseDistance + 2f)
+        {
             currentState = State.Patrol;
+        }
 
         if (dist < attackDistance)
+        {
             currentState = State.Attack;
+        }
     }
 
     void Attack()
