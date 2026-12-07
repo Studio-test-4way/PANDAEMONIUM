@@ -1,4 +1,4 @@
-Omogućuje igraču da skače
+Omogućuje igraču da skače, skakanje troši staminu
 
 ```
 if (Input.GetButton("Jump") && canMove && isGrounded)
