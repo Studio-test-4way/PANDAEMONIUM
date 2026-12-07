@@ -1,4 +1,10 @@
-Napravljen je player movement, stamina, camera system, modeliran je prvi neprijatelj (skeleton), head bobbing i ovaj obsidian vault.
+Napravljeno je;
+- player movement
+- stamina
+- camera system
+- modeliran je prvi neprijatelj (skeleton)
+- head bobbing
+- obsidian vault.
 
 ![[Camera system.png]]
 
