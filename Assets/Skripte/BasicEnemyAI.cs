@@ -128,12 +128,7 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    void MoveTowards(Vector3 target, float speed)
-    {
-        Vector3 dir = (target - transform.position).normalized;
-        transform.position += dir * speed * Time.deltaTime;
-        transform.LookAt(target);
-    }
+    
 
     void OnDrawGizmosSelected()
     {

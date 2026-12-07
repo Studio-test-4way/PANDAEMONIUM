@@ -5,10 +5,10 @@ using System.Collections;
 public class MeleeAttack : MonoBehaviour
 {
     [Header("Attack Settings")]
-    public float attackDamage = 25f;
-    public float attackRange = 2f;
+    public float attackDamage = 50f;
+    public float attackRange = 4f;
     public float attackCooldown = 2f;
-    public float attackDelay = 0.5f;
+    public float attackDelay = 0.7f;
 
     [Header("References")]
     public Animator swordAnimator;
@@ -38,7 +38,7 @@ public class MeleeAttack : MonoBehaviour
 
     IEnumerator DealDamage()
     {
-        yield return new WaitForSeconds(attackDelay);
+       
 
         RaycastHit hit;
 
@@ -47,10 +47,9 @@ public class MeleeAttack : MonoBehaviour
         {
             EnemyHealth enemy = hit.transform.GetComponent<EnemyHealth>();
 
-            if (enemy != null)
-            {
-                enemy.TakeDamage(attackDamage);
-            }
+            yield return new WaitForSeconds(attackDelay);
+
+            enemy.TakeDamage(attackDamage);
         }
     }
 }
