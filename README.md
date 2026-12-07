@@ -5,7 +5,7 @@ PANDEMONIUM je 3D first-person igra u kojoj igrač prolazi kroz četiri kata pak
 # trenutno stanje
 
 Napravljeno:
--reprozitorij
+- reprozitorij
 - trello
 - obsidian vault
 - neke od osnovnih mehanika igrača
