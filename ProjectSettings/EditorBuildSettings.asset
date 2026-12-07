@@ -4,6 +4,12 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Main Menu.unity
+    guid: fc810b6b5e042764e856a1c6ae8838bd
+  - enabled: 1
+    path: Assets/Scenes/igricaTEST.unity
+    guid: 709cc872bd52cf7458873001618e5956
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0

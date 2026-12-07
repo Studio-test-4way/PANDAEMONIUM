@@ -38,8 +38,6 @@ public class MeleeAttack : MonoBehaviour
 
     IEnumerator DealDamage()
     {
-       
-
         RaycastHit hit;
 
         if (Physics.Raycast(playerCamera.transform.position,
@@ -47,9 +45,14 @@ public class MeleeAttack : MonoBehaviour
         {
             EnemyHealth enemy = hit.transform.GetComponent<EnemyHealth>();
 
-            yield return new WaitForSeconds(attackDelay);
 
-            enemy.TakeDamage(attackDamage);
+            if (enemy)
+            {
+                yield return new WaitForSeconds(attackDelay);
+
+                enemy.TakeDamage(attackDamage);
+            }
+            
         }
     }
 }

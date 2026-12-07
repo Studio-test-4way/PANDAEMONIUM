@@ -149,7 +149,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1e540bc54b362ab4ab2a175d595a68bd, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.095
+      value: -0.072
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1e540bc54b362ab4ab2a175d595a68bd, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4916,7 +4916,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   attackDamage: 50
-  attackRange: 4
+  attackRange: 6
   attackCooldown: 2
   attackDelay: 0.7
   swordAnimator: {fileID: 1046521025}
@@ -5857,8 +5857,8 @@ MonoBehaviour:
   player: {fileID: 826819760}
   patrolSpeed: 2
   chaseSpeed: 4
-  chaseDistance: 8
-  attackDistance: 2
+  chaseDistance: 6
+  attackDistance: 1.5
   attackCooldown: 1
   damage: 20
   patrolMaterial: {fileID: 2100000, guid: ecc5e503704eff743a835e4bd213c465, type: 2}

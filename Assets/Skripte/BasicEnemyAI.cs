@@ -14,8 +14,8 @@ public class EnemyAI : MonoBehaviour
     [Header("Settings")]
     public float patrolSpeed = 2f;
     public float chaseSpeed = 4f;
-    public float chaseDistance = 8f;
-    public float attackDistance = 2f;
+    public float chaseDistance = 6f;
+    public float attackDistance = 1.5f;
     public float attackCooldown = 1f;
 
     [Header("Damage")]
