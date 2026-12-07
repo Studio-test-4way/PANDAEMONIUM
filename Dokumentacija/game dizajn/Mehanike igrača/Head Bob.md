@@ -1,4 +1,4 @@
-Dodaje efekt pomicanja kamere tijekom hodanja i trčanja.
+Dodaje efekt pomicanja kamere tijekom hodanja, trčanja i skakanja.
 
 ```
 bobTimer += Time.deltaTime * bobSpeed;
