@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -10,6 +9,9 @@ public class EnemyAI : MonoBehaviour
     [Header("References")]
     public Transform[] patrolPoints;
     public Transform player;
+
+    [Header("Gizmo Settings")]
+    public float gizmoCenterHeight = 1f;
 
     [Header("Settings")]
     public float patrolSpeed = 2f;
@@ -110,7 +112,13 @@ public class EnemyAI : MonoBehaviour
     {
         rend.material = attackMaterial;
 
-        transform.LookAt(player);
+        Vector3 direction = player.position - transform.position;
+        direction.y = 0f;
+
+        if (direction.sqrMagnitude > 0.01f)
+        {
+            transform.rotation = Quaternion.LookRotation(direction);
+        }
 
         float dist = Vector3.Distance(transform.position, player.position);
 
@@ -128,14 +136,16 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    
 
-    void OnDrawGizmosSelected()
-    {
-        Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere(transform.position, chaseDistance);
 
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(transform.position, attackDistance);
-    }
+ void OnDrawGizmosSelected()
+   {
+      Vector3 center = transform.position + Vector3.up * gizmoCenterHeight;
+
+      Gizmos.color = Color.yellow;
+      Gizmos.DrawWireSphere(center, chaseDistance);
+
+      Gizmos.color = Color.red;
+      Gizmos.DrawWireSphere(center, attackDistance);
+  }
 }
