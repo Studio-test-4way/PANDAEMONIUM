@@ -24,12 +24,6 @@ public class EnemyAI : MonoBehaviour
     public float damage = 20f;
     private PlayerHealth playerHealth;
 
-    [Header("State Materials")]
-    public Material patrolMaterial;
-    public Material chaseMaterial;
-    public Material attackMaterial;
-
-    private Renderer rend;
     private NavMeshAgent agent;
 
     private int patrolIndex = 0;
@@ -38,10 +32,8 @@ public class EnemyAI : MonoBehaviour
     void Start()
     {
         playerHealth = player.GetComponent<PlayerHealth>();
-        rend = GetComponent<Renderer>();
         agent = GetComponent<NavMeshAgent>();
 
-        rend.material = patrolMaterial;
     }
 
     void Update()
@@ -66,7 +58,6 @@ public class EnemyAI : MonoBehaviour
 
     void Patrol()
     {
-        rend.material = patrolMaterial;
 
         agent.isStopped = false;
         agent.speed = patrolSpeed;
@@ -88,7 +79,6 @@ public class EnemyAI : MonoBehaviour
 
     void Chase()
     {
-        rend.material = chaseMaterial;
 
         agent.isStopped = false;
         agent.speed = chaseSpeed;
@@ -110,7 +100,6 @@ public class EnemyAI : MonoBehaviour
 
     void Attack()
     {
-        rend.material = attackMaterial;
 
         Vector3 direction = player.position - transform.position;
         direction.y = 0f;
