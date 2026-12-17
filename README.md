@@ -2,7 +2,7 @@
 
 PANDEMONIUM je 3D first-person igra u kojoj igrač prolazi kroz četiri kata pakla, predstavljajući grijehe mišlju, riječju, djelom i propustom. Kroz borbu, istraživanje i nadogradnju tijela postupno postaje demon, otkrivajući mračnu istinu o vlastitoj prošlosti i pokušaju bijega iz pakla.
 
-# trenutno stanje
+# Trenutno stanje
 
 Napravljeno:
 - repozitorij
@@ -12,4 +12,5 @@ Napravljeno:
 - model neprijatelja
 - model i animacija mača
 - Hitboxi
-# 
+- model skeletona ugrađen u igricu
+- zvuk za main menu
