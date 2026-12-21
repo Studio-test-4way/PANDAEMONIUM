@@ -14,3 +14,4 @@ Napravljeno:
 - Hitboxi
 - model skeletona ugrađen u igricu
 - zvuk za main menu
+- idle i walking animacije za skeletona

@@ -18,24 +18,50 @@
 </div>
 
 
+
 <div style="
-  background:#171923;
-  color:white;
-  padding:20px;
-  border-radius:15px;
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap:15px;
   margin:15px 0;
 ">
-  <video controls
-    style="
+
+  <!-- VIDEO 1 -->
+  <div style="
+    background:#171923;
+    color:white;
+    padding:15px;
+    border-radius:15px;
+  ">
+    <video controls style="
       width:100%;
       border-radius:10px;
       display:block;
       background:#000;
     ">
+      <source src="p/Dokumentacija/Resursi/Video/idle_skeleton.mp4" type="video/mp4">
+    </video>
 
-    <source src="p/Dokumentacija/Resursi/Video/idle.mp4" type="video/mp4">
+    <h3 style="margin-bottom:0;">Idle Skeleton</h3>
+  </div>
 
-  </video>
+  <!-- VIDEO 2 -->
+  <div style="
+    background:#171923;
+    color:white;
+    padding:15px;
+    border-radius:15px;
+  ">
+    <video controls style="
+      width:100%;
+      border-radius:10px;
+      display:block;
+      background:#000;
+    ">
+      <source src="p/Dokumentacija/Resursi/Video/walking_skeleton.mp4" type="video/mp4">
+    </video>
 
-  <h3>Idle Skeleton</h3>
+    <h3 style="margin-bottom:0;">Walking Skeleton</h3>
+  </div>
+
 </div>
