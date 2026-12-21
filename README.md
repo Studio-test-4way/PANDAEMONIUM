@@ -13,5 +13,5 @@ Napravljeno:
 - model i animacija mača
 - Hitboxi
 - model skeletona ugrađen u igricu
-- zvuk za main menu
+- zvuk za main menu, level "Misao"
 - idle i walking animacije za skeletona
