@@ -17,11 +17,11 @@ public class EnemyAI : MonoBehaviour
     public float patrolSpeed = 2f;
     public float chaseSpeed = 4f;
     public float chaseDistance = 6f;
-    public float attackDistance = 1.5f;
+    public float attackDistance = 2f;
     public float attackCooldown = 1f;
 
     [Header("Damage")]
-    public float damage = 20f;
+    public float damage = 10f;
     private PlayerHealth playerHealth;
 
     private NavMeshAgent agent;
@@ -102,7 +102,10 @@ public class EnemyAI : MonoBehaviour
 
     void Attack()
     {
+        agent.isStopped = true;
+
         animator.SetBool("IsWalking", false);
+
         Vector3 direction = player.position - transform.position;
         direction.y = 0f;
 
@@ -115,6 +118,7 @@ public class EnemyAI : MonoBehaviour
 
         if (dist > attackDistance)
         {
+            agent.isStopped = false;
             currentState = State.Chase;
             return;
         }
@@ -122,14 +126,13 @@ public class EnemyAI : MonoBehaviour
         if (attackTimer <= 0f)
         {
             playerHealth.TakeDamage(damage);
-
             attackTimer = attackCooldown;
         }
     }
 
 
 
- void OnDrawGizmosSelected()
+    void OnDrawGizmosSelected()
    {
       Vector3 center = transform.position + Vector3.up * gizmoCenterHeight;
 

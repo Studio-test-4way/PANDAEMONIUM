@@ -107,6 +107,12 @@ public class PlayerMovement : MonoBehaviour
         Cursor.visible = false;
     }
 
+    //za pausemenu camera lock ovo//
+    public void SetCanMove(bool state)
+    {
+        canMove = state;
+    }
+
     void HandleCrouch()
     {
         if (Input.GetKey(KeyCode.LeftControl) && canMove)

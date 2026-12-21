@@ -9,6 +9,7 @@ public class MeleeAttack : MonoBehaviour
     public float attackRange = 4f;
     public float attackCooldown = 2f;
     public float attackDelay = 0.7f;
+    public bool canAttack = true;
 
     [Header("References")]
     public Animator swordAnimator;
@@ -18,7 +19,7 @@ public class MeleeAttack : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetMouseButtonDown(0) && Time.time >= nextAttackTime)
+        if (Input.GetMouseButtonDown(0) && Time.time >= nextAttackTime && canAttack == true)
         {
             Attack();
         }
