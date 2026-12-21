@@ -25,6 +25,7 @@ public class EnemyAI : MonoBehaviour
     private PlayerHealth playerHealth;
 
     private NavMeshAgent agent;
+    private Animator animator;
 
     private int patrolIndex = 0;
     private float attackTimer = 0f;
@@ -33,6 +34,7 @@ public class EnemyAI : MonoBehaviour
     {
         playerHealth = player.GetComponent<PlayerHealth>();
         agent = GetComponent<NavMeshAgent>();
+        animator = GetComponentInChildren<Animator>();
 
     }
 
@@ -58,7 +60,7 @@ public class EnemyAI : MonoBehaviour
 
     void Patrol()
     {
-
+        animator.SetBool("IsWalking", true);
         agent.isStopped = false;
         agent.speed = patrolSpeed;
 
@@ -79,7 +81,7 @@ public class EnemyAI : MonoBehaviour
 
     void Chase()
     {
-
+        animator.SetBool("IsWalking", false);
         agent.isStopped = false;
         agent.speed = chaseSpeed;
 
@@ -100,7 +102,7 @@ public class EnemyAI : MonoBehaviour
 
     void Attack()
     {
-
+        animator.SetBool("IsWalking", false);
         Vector3 direction = player.position - transform.position;
         direction.y = 0f;
 

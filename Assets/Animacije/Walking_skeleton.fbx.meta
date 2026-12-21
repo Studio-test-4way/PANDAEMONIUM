@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 49218fa72c38a8941b3e9d9c8cc0297a
+guid: 02cd437e056f25a4eb0538e5a8f27c6b
 ModelImporter:
   serializedVersion: 24000
   internalIDToNameTable: []
@@ -32,11 +32,11 @@ ModelImporter:
     extraUserProperties: []
     clipAnimations:
     - serializedVersion: 16
-      name: Armature|ArmatureAction
-      takeName: Armature|ArmatureAction
-      internalID: 4781951162920444690
-      firstFrame: 0
-      lastFrame: 300
+      name: Armature|Armature|ArmatureAction
+      takeName: Armature|Armature|ArmatureAction
+      internalID: -7475982098165885343
+      firstFrame: 155
+      lastFrame: 276
       wrapMode: 0
       orientationOffsetY: 0
       level: 0
