@@ -65,3 +65,5 @@
   </div>
 
 </div>
+
+![[Skeleton_igra.png|338]]
