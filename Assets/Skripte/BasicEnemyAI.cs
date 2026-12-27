@@ -61,6 +61,7 @@ public class EnemyAI : MonoBehaviour
     void Patrol()
     {
         animator.SetBool("IsWalking", true);
+        animator.SetBool("IsRunning", false);
         agent.isStopped = false;
         agent.speed = patrolSpeed;
 
@@ -82,6 +83,7 @@ public class EnemyAI : MonoBehaviour
     void Chase()
     {
         animator.SetBool("IsWalking", false);
+        animator.SetBool("IsRunning", true);
         agent.isStopped = false;
         agent.speed = chaseSpeed;
 
@@ -105,6 +107,7 @@ public class EnemyAI : MonoBehaviour
         agent.isStopped = true;
 
         animator.SetBool("IsWalking", false);
+        animator.SetBool("IsRunning", false);
 
         Vector3 direction = player.position - transform.position;
         direction.y = 0f;

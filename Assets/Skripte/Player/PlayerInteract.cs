@@ -1,4 +1,6 @@
+
 using UnityEngine;
+using TMPro;
 
 public class PlayerInteraction : MonoBehaviour
 {
@@ -6,24 +8,49 @@ public class PlayerInteraction : MonoBehaviour
     public float interactDistance = 3f;
     public Camera playerCamera;
 
+    [Header("Interaction UI")]
+    public GameObject interactionPrompt;
+    public TextMeshProUGUI interactionText;
+
+    private IInteractable currentInteractable;
+
+    void Start()
+    {
+        interactionPrompt.SetActive(false);
+    }
+
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.E))
+        CheckForInteractable();
+
+        if (Input.GetKeyDown(KeyCode.E) && currentInteractable != null)
         {
-            Interact();
+            currentInteractable.Interact();
         }
     }
 
-    void Interact()
+    void CheckForInteractable()
     {
-        Ray ray = playerCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+        currentInteractable = null;
+
+        Ray ray = playerCamera.ViewportPointToRay(
+            new Vector3(0.5f, 0.5f, 0f)
+        );
 
         if (Physics.Raycast(ray, out RaycastHit hit, interactDistance))
         {
-            if (hit.collider.TryGetComponent<IInteractable>(out IInteractable interactable))
-            {
-                interactable.Interact();
-            }
+            currentInteractable =
+                hit.collider.GetComponentInParent<IInteractable>();
+        }
+
+        if (currentInteractable != null)
+        {
+            interactionPrompt.SetActive(true);
+            interactionText.text = "E - Interact";
+        }
+        else
+        {
+            interactionPrompt.SetActive(false);
         }
     }
 }
