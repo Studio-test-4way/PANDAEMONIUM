@@ -206,7 +206,7 @@ AnimatorState:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Run
-  m_Speed: 0.5
+  m_Speed: 1
   m_CycleOffset: 0
   m_Transitions:
   - {fileID: 3202735547949184841}
@@ -219,7 +219,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 4781951162920444690, guid: b0dd23fdeb4053f48a1c84a0a70b93ec, type: 3}
+  m_Motion: {fileID: -3886814150607748788, guid: b0dd23fdeb4053f48a1c84a0a70b93ec, type: 3}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
