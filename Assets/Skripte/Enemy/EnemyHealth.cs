@@ -24,6 +24,9 @@ public class EnemyHealth : MonoBehaviour
 
     void Die()
     {
-        Destroy(gameObject);
+        if (TryGetComponent<FallenBones.SkeletonDeath>(out var skeleton))
+        skeleton.Die();
+
+    Destroy(gameObject);
     }
 }
