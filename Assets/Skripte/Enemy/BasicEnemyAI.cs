@@ -10,11 +10,15 @@ public class EnemyAI : MonoBehaviour
     public Transform[] patrolPoints;
     public Transform player;
 
+    private EnemyHitbox enemyHitbox;
+
     [Header("Gizmo Settings")]
     public float gizmoCenterHeight = 1f;
 
     [Header("Settings")]
-    public float patrolSpeed = 2f;
+    private float patrolSpeed;
+    public float normalPatrolSpeed = 2f;
+    public float slowPatrolSpeed = 1.5f;
     public float chaseSpeed = 4f;
     public float chaseDistance = 6f;
     public float attackDistance = 2f;
@@ -32,6 +36,7 @@ public class EnemyAI : MonoBehaviour
 
     void Start()
     {
+        enemyHitbox = GetComponentInChildren<EnemyHitbox>();
         playerHealth = player.GetComponent<PlayerHealth>();
         agent = GetComponent<NavMeshAgent>();
         animator = GetComponentInChildren<Animator>();
@@ -57,11 +62,22 @@ public class EnemyAI : MonoBehaviour
 
         attackTimer -= Time.deltaTime;
     }
+    public void SetSlowWalkSpeed()
+    {
+        patrolSpeed = slowPatrolSpeed;
+    }
+
+    public void SetNormalWalkSpeed()
+    {
+        patrolSpeed = normalPatrolSpeed;
+    }
+
 
     void Patrol()
     {
         animator.SetBool("IsWalking", true);
         animator.SetBool("IsRunning", false);
+        animator.SetBool("IsAttacking", false);
         agent.isStopped = false;
         agent.speed = patrolSpeed;
 
@@ -84,6 +100,7 @@ public class EnemyAI : MonoBehaviour
     {
         animator.SetBool("IsWalking", false);
         animator.SetBool("IsRunning", true);
+        animator.SetBool("IsAttacking", false);
         agent.isStopped = false;
         agent.speed = chaseSpeed;
 
@@ -108,6 +125,7 @@ public class EnemyAI : MonoBehaviour
 
         animator.SetBool("IsWalking", false);
         animator.SetBool("IsRunning", false);
+        animator.SetBool("IsAttacking", true);
 
         Vector3 direction = player.position - transform.position;
         direction.y = 0f;
@@ -121,15 +139,10 @@ public class EnemyAI : MonoBehaviour
 
         if (dist > attackDistance)
         {
+            enemyHitbox.DisableHitbox();
             agent.isStopped = false;
             currentState = State.Chase;
             return;
-        }
-
-        if (attackTimer <= 0f)
-        {
-            playerHealth.TakeDamage(damage);
-            attackTimer = attackCooldown;
         }
     }
 
