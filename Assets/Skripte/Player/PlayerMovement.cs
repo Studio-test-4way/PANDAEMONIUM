@@ -36,6 +36,11 @@ public class PlayerMovement : MonoBehaviour
     public float staminaRegenDelay = 3f;
     private float staminaRegenTimer;
 
+    [Header("Stamina Colors")]
+    public Color highStaminaColor = Color.green;
+    public Color mediumStaminaColor = Color.yellow;
+    public Color lowStaminaColor = Color.red;
+
     [Header("Field of View")]
     public float normalFOV = 60f;
     public float sprintFOV = 90f;
@@ -148,7 +153,7 @@ public class PlayerMovement : MonoBehaviour
             canSprint = false;
         }
 
-        if (!Input.GetKey(KeyCode.LeftShift) && currentStamina >= maxStamina / 3)
+        if (!Input.GetKey(KeyCode.LeftShift) && currentStamina >= 1.25f)
         {
             canSprint = true;
         }
@@ -188,7 +193,29 @@ public class PlayerMovement : MonoBehaviour
 
         currentStamina = Mathf.Clamp(currentStamina, 0f, maxStamina);
         StaminaBar.value = currentStamina;
+        UpdateStaminaColor();
     }
+
+    void UpdateStaminaColor()
+    {
+        Image fillImage = StaminaBar.fillRect.GetComponent<Image>();
+
+        float staminaPercentage = currentStamina / maxStamina;
+
+        if (staminaPercentage > 0.5f)
+        {
+            fillImage.color = highStaminaColor;
+        }
+        else if (staminaPercentage > 0.25f)
+        {
+            fillImage.color = mediumStaminaColor;
+        }
+        else
+        {
+            fillImage.color = lowStaminaColor;
+        }
+    }
+
 
     //Ovo se ne zove u ovoj skripti, nego u HealthBar skripti kada umres da ti reseta sprint na max//
     public void ResetStamina()
